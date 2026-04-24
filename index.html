@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalise's Godparent Proposal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ══════════════════════════════════════════
+           TOKENS & RESET
+        ══════════════════════════════════════════ */
+        :root {
+            --primary:   #a3573a;
+            --secondary: #d48a6f;
+            --accent1:   #eaa198;
+            --accent2:   #ffcbb6;
+            --bg:        #fdd3b4;
+            --white:     #ffffff;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Quicksand', 'Century Gothic', sans-serif;
+            background: var(--bg);
+            color: var(--primary);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Quicksand', sans-serif; font-weight: 700; }
+        .script { font-family: 'Dancing Script', cursive; }
+        img { display: block; max-width: 100%; height: auto; }
+
+        /* ══════════════════════════════════════════
+           NAVIGATION
+        ══════════════════════════════════════════ */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(255,255,255,0.93);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 12px 16px;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(163,87,58,0.08);
+        }
+
+        nav a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.88rem;
+            letter-spacing: 0.03em;
+            transition: color 0.25s;
+            white-space: nowrap;
+        }
+
+        nav a:hover { color: var(--accent1); }
+
+        /* ══════════════════════════════════════════
+           HERO
+        ══════════════════════════════════════════ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 72px 20px 28px;
+            background: radial-gradient(ellipse at 50% 30%, #fff9f5 0%, #fdd3b4 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            line-height: 1.35;
+            max-width: 540px;
+            margin-bottom: 10px;
+            animation: fadeDown 0.9s ease-out both;
+            position: relative;
+            z-index: 2;
+        }
+
+        .baby-photo-container {
+            width: 230px;
+            margin: 6px 0 12px;
+            animation: floatBounce 4s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        .baby-photo-container img {
+            filter: drop-shadow(0 10px 28px rgba(163,87,58,0.18));
+        }
+
+        .rsvp-btn {
+            background: var(--primary);
+            color: var(--white);
+            padding: 13px 38px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            box-shadow: 0 4px 18px rgba(163,87,58,0.28);
+            letter-spacing: 0.02em;
+            transition: transform 0.25s, box-shadow 0.25s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .rsvp-btn:hover  { transform: scale(1.06); box-shadow: 0 6px 22px rgba(163,87,58,0.45); }
+        .rsvp-btn:active { transform: scale(0.97); }
+
+        /* Falling petals – hero section only */
+        .petal {
+            position: absolute;
+            background: var(--accent1);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.28;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatPetal 10s infinite linear;
+        }
+
+        .floral-frame {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.12;
+            background: url('https://files.manuscdn.com/user_upload_by_module/session_file/310519663585925352/aTgQKVXupraKOgYS.png') center/cover;
+            z-index: 0;
+        }
+
+        /* ══════════════════════════════════════════
+           LETTER
+        ══════════════════════════════════════════ */
+        .letter-section {
+            padding: 70px 20px;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .letter-content {
+            max-width: 580px;
+            width: 100%;
+            background: #fff9f5;
+            padding: 44px 32px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            border: 2px solid var(--accent2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .letter-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 16px;
+            color: var(--secondary);
+        }
+
+        .proposal-text {
+            font-size: 1.65rem;
+            color: var(--primary);
+            margin-top: 24px;
+        }
+
+        .fairy-house {
+            position: absolute;
+            bottom: 20px; right: 20px;
+            width: 120px;
+            opacity: 0.6;
+            z-index: 0;
+        }
+
+        /* ══════════════════════════════════════════
+           EVENT DETAILS
+        ══════════════════════════════════════════ */
+        .events-section {
+            padding: 70px 20px 80px;
+            background: linear-gradient(160deg, #fffaf7 0%, #fff0e8 60%, #fde8d8 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .events-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.6rem;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .events-date-wrap { margin-bottom: 36px; }
+
+        .events-date-big {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #e8608a;
+            line-height: 1.1;
+            display: block;
+        }
+
+        .events-day-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            color: #5c3d2e;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 4px;
+        }
+
+        /* ── Desktop diagonal canvas ── */
+        #journeyDesktop {
+            position: relative;
+            width: 100%;
+            max-width: 680px;
+            height: 520px;
+            overflow: visible;
+        }
+
+        /* SVG path layer sits behind everything */
+        #journeySVG {
+            position: absolute;
+            inset: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: visible;
+        }
+
+        /* Venue illustrations */
+        .evt-illus { position: absolute; z-index: 2; }
+        .evt-illus img { filter: drop-shadow(0 6px 18px rgba(163,87,58,0.15)); }
+        .evt-illus-church    { top: 0; left: 0; width: 175px; }
+        .evt-illus-reception { bottom: 0; right: 0; width: 195px; }
+
+        /* Text blocks */
+        .evt-text { position: absolute; z-index: 3; }
+
+        .evt-text-church {
+            top: 30px; right: 0;
+            width: 50%;
+            text-align: right;
+        }
+
+        .evt-text-reception {
+            bottom: 30px; left: 0;
+            width: 50%;
+            text-align: left;
+        }
+
+        .evt-label {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #e8608a;
+            line-height: 1;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .evt-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #5c3d2e;
+            margin-bottom: 3px;
+            line-height: 1.45;
+        }
+
+        .evt-address {
+            font-size: 0.8rem;
+            color: var(--secondary);
+            line-height: 1.55;
+            margin-bottom: 8px;
+        }
+
+        .evt-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #ffd6ca;
+            color: var(--primary);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        /* Girl-on-bike: JS positions this */
+        #bikeRider {
+            position: absolute;
+            width: 64px;
+            height: auto;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 0;              /* shown once JS places it */
+            transform-origin: center center;
+        }
+
+        /* ── Mobile stacked layout (HIDDEN) ── */
+        #journeyMobile {
+            display: none;
+        }
+
+        /* ══════════════════════════════════════════
+           RSVP SECTION
+        ══════════════════════════════════════════ */
+        .rsvp-section {
+            padding: 80px 20px;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .rsvp-title {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .rsvp-subtitle {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            margin-bottom: 40px;
+        }
+
+        .rsvp-card {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff9f5;
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 45px rgba(163,87,58,0.1);
+            border: 1px solid var(--accent2);
+        }
+
+        .rsvp-flowers {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 2px solid #f0e0d8;
+            background: var(--white);
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--primary);
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent1);
+            box-shadow: 0 0 0 4px rgba(234,161,152,0.15);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: var(--white);
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover { background: #8e4a30; transform: translateY(-2px); }
+        .submit-btn:active { transform: translateY(0); }
+
+        #confirmation { display: none; }
+
+        /* ══════════════════════════════════════════
+           ANIMATIONS
+        ══════════════════════════════════════════ */
+        @keyframes floatBounce {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-12px); }
+        }
+
+        @keyframes floatPetal {
+            0%   { transform: translateY(-10vh) rotate(0deg); left: 10%; }
+            100% { transform: translateY(110vh) rotate(360deg); left: 90%; }
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-22px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ══════════════════════════════════════════
+           RESPONSIVE
+        ══════════════════════════════════════════ */
+
+        @media (max-width: 768px) {
+            nav { padding: 10px; }
+            nav a { margin: 0 7px; font-size: 0.8rem; }
+
+            .hero { padding: 64px 14px 24px; }
+            .hero h1 { font-size: 1.5rem; }
+            .baby-photo-container { width: 185px; margin: 4px 0 10px; }
+
+            .letter-section { padding: 55px 14px; }
+            .letter-content { padding: 28px 18px; border-radius: 20px; }
+            .letter-content p { font-size: 0.98rem; }
+            .proposal-text { font-size: 1.3rem; }
+            .fairy-house { width: 90px; }
+
+            .events-title { font-size: 2.1rem; }
+            .events-date-big { font-size: 2.4rem; }
+
+            /* Mobile Journey Layout */
+            #journeyDesktop {
+                max-width: 340px;
+                height: 480px;
+            }
+            .evt-illus-church { width: 120px; }
+            .evt-illus-reception { width: 140px; }
+            .evt-label { font-size: 1.8rem; }
+            .evt-name { font-size: 0.8rem; }
+            .evt-address { font-size: 0.7rem; }
+            .evt-time { font-size: 0.75rem; padding: 3px 10px; }
+            #bikeRider { width: 45px; }
+
+            .rsvp-card { padding: 26px 18px; border-radius: 22px; }
+            .rsvp-title { font-size: 2rem; }
+        }
+
+        @media (max-width: 480px) {
+            nav a { margin: 0 5px; font-size: 0.73rem; }
+            .hero h1 { font-size: 1.25rem; }
+            .baby-photo-container { width: 155px; }
+            .events-title { font-size: 1.85rem; }
+            .events-date-big { font-size: 2rem; }
+            
+            #journeyDesktop {
+                max-width: 300px;
+                height: 450px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ══ NAVIGATION ══ -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#letter">Letter</a>
+        <a href="#events">Event Details</a>
+        <a href="#rsvp">RSVP</a>
+    </nav>
+
+    <!-- ══ HERO ══ -->
+    <section id="home" class="hero">
+        <div class="floral-frame" aria-hidden="true"></div>
+        <!-- Petals injected by JS below -->
+        <h1>Dear Tito and Tita, I am Kalise</h1>
+        <div class="baby-photo-container">
+            <!-- Baby Kalise photo -->
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663577904468/ZuAvHolUVQnAwBVk.png"
+                 alt="Baby Kalise">
+        </div>
+        <a href="#rsvp" class="rsvp-btn">👉 RSVP Now</a>
+    </section>
+
+    <!-- ══ LETTER ══ -->
+    <section id="letter" class="letter-section">
+        <div class="letter-content">
+            <p>"As one of mom and dad's cherished friends, your presence in our lives means so much."</p>
+            <p>"Your love and support will make this day even more special and memorable."</p>
+            <p>"We would be truly happy to celebrate this meaningful occasion with you."</p>
+            <h2 class="proposal-text">Will you join us as our guest?</h2>
+        </div>
+        <!-- Decorative fairy-house illustration -->
+        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663585925352/LacUycIkuafCPAfu.png"
+             class="fairy-house" alt="" aria-hidden="true">
+    </section>
+
+    <!-- ══ EVENT DETAILS ══ -->
+    <section id="events" class="events-section">
+        <!-- Horizontal Flowers at Top -->
+        <div style="display: flex; gap: 10px; margin-bottom: 15px; font-size: 1.5rem;">
+            <span>🌸</span><span>🌷</span><span>🌺</span><span>🌸</span>
+        </div>
+
+        <h2 class="events-title script">Event Details</h2>
+
+        <div class="events-date-wrap">
+            <span class="events-date-big">May 10, 2026</span>
+            <span class="events-day-label">Sunday</span>
+        </div>
+
+        <!-- ════ JOURNEY CANVAS (Diagonal for both Mobile & Desktop) ════ -->
+        <div id="journeyDesktop">
+
+            <!-- Dashed path -->
+            <svg id="journeySVG" viewBox="0 0 680 520"
+                 preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <path id="travelPath"
+                      d="M 155,155 C 190,295 450,255 515,375"
+                      fill="none"
+                      stroke="#f4a7b9"
+                      stroke-width="3"
+                      stroke-dasharray="10 7"
+                      stroke-linecap="round"/>
+            </svg>
+
+            <!-- Church illustration — top-left -->
+            <div class="evt-illus evt-illus-church">
+                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663578153960/kAZGWqUUudqMXfnx.png"
+                     alt="Church">
+            </div>
+
+            <!-- Church text — top-right -->
+            <div class="evt-text evt-text-church">
+                <span class="evt-label script">Church</span>
+                <p class="evt-name">St. Michael the Archangel Parish</p>
+                <p class="evt-address">Gen. Evangelista St., Poblacion,<br>Bacoor City, Cavite</p>
+                <span class="evt-time">🕙&nbsp; 10:00 AM</span>
+            </div>
+
+            <!-- Girl on bike — follows the dashed path -->
+            <img id="bikeRider"
+                 src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663577904468/ZuAvHolUVQnAwBVk.png"
+                 alt="">
+
+            <!-- Reception text — bottom-left -->
+            <div class="evt-text evt-text-reception">
+                <span class="evt-label script">Reception</span>
+                <p class="evt-name">Antorina – Private Pool &amp; Events Place</p>
+                <p class="evt-address">Britsum St., Panapaan II,<br>Bacoor City, Cavite</p>
+                <span class="evt-time">🕛&nbsp; 12:00 NN</span>
+            </div>
+
+            <!-- Reception illustration — bottom-right -->
+            <div class="evt-illus evt-illus-reception">
+                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663578153960/CWYUQagHKunHJoRd.png"
+                     alt="Reception venue">
+            </div>
+
+        </div><!-- /#journeyDesktop -->
+
+        <!-- Hidden Mobile Stacked Layout -->
+        <div id="journeyMobile"></div>
+
+    </section>
+
+    <!-- ══ RSVP ══ -->
+    <section id="rsvp" class="rsvp-section">
+        <h2 class="rsvp-title script">Confirm Attendance</h2>
+        <p class="rsvp-subtitle">We'd love to celebrate with you! 💕</p>
+
+        <div class="rsvp-card" id="form-container">
+            <div class="rsvp-flowers" aria-hidden="true">🌸 🌷 🌸</div>
+            <form id="google-sheet-form" novalidate>
+
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name"
+                           autocomplete="name" required placeholder="Your Name">
+                </div>
+
+                <div class="form-group">
+                    <label for="attendance">Will you attend? *</label>
+                    <select id="attendance" name="attendance" autocomplete="off" required>
+                        <option value="" disabled selected>Select an option</option>
+                        <option value="Yes">Yes, I'll be there! 🎉</option>
+                        <option value="No">Sorry, I can't make it 😢</option>
+                    </select>
+                </div>
+
+                <!-- Number of guests: user input allowed -->
+                <div class="form-group">
+                    <label for="guests">Number of Guests</label>
+                    <input type="number" id="guests" name="guests"
+                           autocomplete="off" placeholder="Number of guests">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message for Kalise 💌</label>
+                    <textarea id="message" name="message" autocomplete="off"
+                              rows="4" placeholder="Write a sweet message..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">✨ Confirm Attendance</button>
+            </form>
+        </div>
+
+        <div id="confirmation" class="rsvp-card">
+            <div style="font-size:2.4rem;margin-bottom:10px">🎀</div>
+            <h2 style="color:var(--primary);margin-bottom:10px">Thank you! 💕</h2>
+            <p style="color:var(--secondary);font-size:1rem">See you at Kalise's special day!</p>
+        </div>
+    </section>
+
+
+    <!-- ══ SCRIPTS ══ -->
+    <script>
+    /* ══════════════════════════════════════════════════════
+       GOOGLE APPS SCRIPT — DO NOT MODIFY ANYTHING BELOW
+    ══════════════════════════════════════════════════════ */
+    const scriptURL     = 'REPLACE_WITH_YOUR_NEW_GOOGLE_SCRIPT_URL';
+    const form          = document.getElementById('google-sheet-form');
+    const formContainer = document.getElementById('form-container');
+    const confirmation  = document.getElementById('confirmation');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+
+        if (!form.name.value.trim()) { alert('Please enter your name'); return; }
+        if (!form.attendance.value)  { alert('Please select your attendance'); return; }
+
+        const submitBtn    = form.querySelector('button');
+        const originalText = submitBtn.innerText;
+        submitBtn.innerText = 'Sending… 💌';
+        submitBtn.disabled  = true;
+
+        const params = new URLSearchParams();
+        params.append('name',       form.name.value.trim());
+        params.append('attendance', form.attendance.value);
+        params.append('guests',     form.guests.value);
+        params.append('message',    form.message.value.trim());
+        params.append('Timestamp',  new Date().toLocaleString());
+
+        fetch(scriptURL, { method: 'POST', body: params, mode: 'no-cors' })
+            .then(() => {
+                formContainer.style.display = 'none';
+                confirmation.style.display  = 'block';
+                window.location.hash = '#rsvp';
+                form.reset();
+            })
+            .catch(err => {
+                console.error('Error!', err.message);
+                alert('Something went wrong. Please try again.');
+                submitBtn.innerText = originalText;
+                submitBtn.disabled  = false;
+            });
+    });
+    /* ══════════════════════════════════════════════════════
+       END GOOGLE APPS SCRIPT
+    ══════════════════════════════════════════════════════ */
+
+
+    /* ── Falling petals – hero section only ── */
+    (function () {
+        const hero = document.getElementById('home');
+        const seeds = [
+            { w: 15, d: 2,  l: '30%' },
+            { w: 25, d: 4,  l: '50%' },
+            { w: 18, d: 6,  l: '70%' },
+            { w: 22, d: 8,  l: '90%' },
+        ];
+        seeds.forEach(s => {
+            const p = document.createElement('div');
+            p.className = 'petal';
+            p.style.cssText = `width:${s.w}px;height:${s.w}px;left:${s.l};animation-delay:${s.d}s`;
+            hero.appendChild(p);
+        });
+        for (let i = 0; i < 5; i++) {
+            const p  = document.createElement('div');
+            p.className = 'petal';
+            const w  = (Math.random() * 15 + 10).toFixed(0);
+            p.style.cssText =
+                `width:${w}px;height:${w}px;` +
+                `left:${(Math.random()*90+5).toFixed(0)}%;` +
+                `animation-delay:${(Math.random()*10).toFixed(1)}s;` +
+                `animation-duration:${(Math.random()*5+7).toFixed(1)}s`;
+            hero.appendChild(p);
+        }
+    })();
+
+
+    /* ── Bike animation ─────────────────────────────────────
+       • Follows the SVG dashed path via getPointAtLength()
+       • Loops: Church → Reception → Church → Reception …
+       • Runs on both mobile and desktop
+    ──────────────────────────────────────────────────────── */
+    (function () {
+        const DURATION   = 3600;   // ms per one-way trip
+
+        const bike    = document.getElementById('bikeRider');
+        const pathEl  = document.getElementById('travelPath');
+        const svgEl   = document.getElementById('journeySVG');
+        const canvas  = document.getElementById('journeyDesktop');
+
+        if (!bike || !pathEl || !svgEl || !canvas) return;
+
+        const totalLen = pathEl.getTotalLength();
+        let rafId   = null;
+        let startTs = null;
+        let forward = true;
+
+        function easeInOut(t) {
+            return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+        }
+
+        function tick(ts) {
+            if (!startTs) startTs = ts;
+            const elapsed = ts - startTs;
+            const raw = Math.min(elapsed / DURATION, 1);
+            const t   = easeInOut(raw);
+
+            const dist = forward ? t * totalLen : (1 - t) * totalLen;
+            const pt   = pathEl.getPointAtLength(dist);
+
+            // Map SVG viewBox coords (680×520) → canvas pixel coords
+            const svgRect    = svgEl.getBoundingClientRect();
+            const canvasRect = canvas.getBoundingClientRect();
+            const sx = svgRect.width  / 680;
+            const sy = svgRect.height / 520;
+
+            const px = pt.x * sx + (svgRect.left - canvasRect.left);
+            const py = pt.y * sy + (svgRect.top  - canvasRect.top);
+
+            // Center image on path point
+            const hw = bike.offsetWidth  / 2 || 22;
+            const hh = bike.offsetHeight / 2 || 22;
+
+            bike.style.left      = (px - hw) + 'px';
+            bike.style.top       = (py - hh) + 'px';
+            bike.style.opacity   = '1';
+            // Mirror on return trip
+            bike.style.transform = forward ? 'scaleX(1)' : 'scaleX(-1)';
+
+            if (raw >= 1) {
+                forward = !forward;
+                startTs = ts;
+            }
+
+            rafId = requestAnimationFrame(tick);
+        }
+
+        function startBike() {
+            if (!rafId) rafId = requestAnimationFrame(tick);
+        }
+
+        window.addEventListener('load', startBike);
+        window.addEventListener('resize', () => {
+            startTs = null; // Reset timing on resize to keep it smooth
+        });
+    })();
+    </script>
+</body>
+</html>
